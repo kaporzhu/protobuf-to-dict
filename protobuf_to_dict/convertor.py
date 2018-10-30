@@ -99,7 +99,10 @@ def protobuf_to_dict(pb, type_callable_map=TYPE_CALLABLE_MAP, use_enum_labels=Fa
             if _is_map_entry(field):
                 result_dict[field.name] = {}
             else:
-                result_dict[field.name] = field.default_value
+                if field.enum_type and use_enum_labels:
+                    result_dict[field.name] = enum_label_name(field, field.default_value)
+                else:
+                    result_dict[field.name] = field.default_value
 
     if extensions:
         result_dict[EXTENSION_CONTAINER] = extensions
